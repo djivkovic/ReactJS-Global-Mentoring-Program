@@ -1,0 +1,123 @@
+:root {
+  --genre-label-color: #F65261;
+  --genre-checkbox-bg: rgba(50, 50, 50, 0.8);
+  --genre-checkbox-text: rgba(255, 255, 255, 0.85);
+  --genre-placeholder-text: #FFFFFF;
+  --genre-dropdown-bg: rgba(35, 35, 35, 0.92);
+  --genre-option-text: #FFFFFF;
+  --genre-custom-checkbox-bg: #FFFFFF;
+  --genre-checkbox-checked-bg: #F65261;
+  --genre-checkbox-check-color: #FFFFFF;
+  --genre-border-color: rgba(255, 255, 255, 0.08);
+}
+
+.genre-select {
+  width: 100%;
+  max-width: 760px;
+  position: relative;
+  margin-top: 20px;
+}
+
+.genre-select__label {
+  margin: 0 0 16px;
+  color: var(--genre-label-color);
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.89px;
+  line-height: 100%;
+  font-family: 'Montserrat';
+}
+
+.genre-select__checkbox {
+  width: 100%;
+  min-height: 57px;
+  padding: 0 40px;
+  border: none;
+  border-radius: 4px;
+  background: var(--genre-checkbox-bg);
+  color: var(--genre-checkbox-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.genre-select__checkbox-text {
+  font-size: 20px;
+  text-align: left;
+  color: var(--genre-placeholder-text);
+  font-family: 'Montserrat';
+}
+
+.genre-select__arrow {
+  width: 20px;
+  height: 12px;
+  transition: transform 0.2s ease;
+}
+
+.genre-select__arrow--open {
+  transform: rotate(180deg);
+}
+
+.genre-select__dropdown {
+  margin-top: 3px;
+  padding: 20px 24px;
+  border-radius: 4px;
+  background: var(--genre-dropdown-bg);
+  border: 1px solid var(--genre-border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  backdrop-filter: blur(27.182817459106445px);
+  box-shadow:
+    0px 10px 50px 0px rgba(0, 0, 0, 0.1),
+    0px 10px 20px 0px rgba(0, 0, 0, 0.1),
+    0px 2px 10px 0px rgba(0, 0, 0, 0.1),
+    0px 0px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+.genre-select__option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.genre-select__input {
+  display: none;
+}
+
+.genre-select__custom-checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--genre-custom-checkbox-bg);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.genre-select__input:checked + .genre-select__custom-checkbox {
+  background: var(--genre-checkbox-checked-bg);
+}
+
+.genre-select__input:checked + .genre-select__custom-checkbox::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -56%);
+  color: var(--genre-checkbox-check-color);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.genre-select__option-text {
+  color: var(--genre-option-text);
+  font-size: 20px;
+  line-height: 100%;
+  font-family: 'Montserrat';
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
